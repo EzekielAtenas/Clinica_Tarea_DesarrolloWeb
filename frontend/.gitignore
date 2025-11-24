@@ -1,0 +1,36 @@
+# Dependencies
+/node_modules
+
+# Production
+/www
+/dist
+/build
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Testing
+/coverage
+
+# Capacitor
+/android
+/ios

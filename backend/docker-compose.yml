@@ -1,0 +1,64 @@
+services:
+  # Base de datos PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: medico_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-medico_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-medico_password}
+      POSTGRES_DB: ${POSTGRES_DB:-sistema_citas_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - medico_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medico_user -d sistema_citas_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend FastAPI
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medico_backend
+    restart: always
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-medico_user}:${POSTGRES_PASSWORD:-medico_password}@db:5432/${POSTGRES_DB:-sistema_citas_db}
+      SECRET_KEY: ${SECRET_KEY:-super_secret_key_change_in_production}
+      ALGORITHM: ${ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      APP_NAME: ${APP_NAME:-Sistema de Citas Médicas API}
+      DEBUG: ${DEBUG:-True}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8100,http://localhost:4200}
+    volumes:
+      - ./app:/app/app
+      - ./alembic:/app/alembic
+    ports:
+      - "8000:8000"
+    networks:
+      - medico_network
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "
+        echo '⏳ Esperando a PostgreSQL...' &&
+        sleep 5 &&
+        echo '🔄 Ejecutando migraciones de Alembic...' &&
+        alembic upgrade head &&
+        echo '🚀 Iniciando servidor FastAPI...' &&
+        uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+
+networks:
+  medico_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    name: medico_postgres_data

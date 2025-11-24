@@ -1,0 +1,7 @@
+{
+  "name": "citas-medicas-ionic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

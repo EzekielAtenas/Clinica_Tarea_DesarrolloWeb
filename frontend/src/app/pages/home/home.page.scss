@@ -1,0 +1,45 @@
+ion-thumbnail {
+  --size: 80px;
+  --border-radius: 8px;
+}
+
+ion-button[title="Cerrar Sesión"] {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --min-height: 44px;
+  --min-width: 44px;
+  
+  ion-icon {
+    font-size: 24px;
+    color: white;
+  }
+}
+
+ion-button[title="Cerrar Sesión"]:hover {
+  opacity: 0.8;
+}
+
+/* Close button styles for news and filters */
+ion-button[fill="clear"][size="small"] {
+  --padding-start: 0;
+  --padding-end: 0;
+  --min-height: 32px;
+  --min-width: 32px;
+  --color: #666;
+  
+  ion-icon {
+    font-size: 24px;
+    color: #666;
+  }
+}
+
+ion-button[fill="clear"][size="small"]:hover {
+  opacity: 0.7;
+}
+
+/* Ensure close button is visible */
+ion-button[fill="clear"][size="small"] ion-icon[slot="icon-only"] {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
