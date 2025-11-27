@@ -1,0 +1,104 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="goToLogin()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Crear Cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="register-container">
+    <div class="logo-container">
+      <ion-icon name="person-add" color="primary" style="font-size: 80px;"></ion-icon>
+      <h1>Registro de Paciente</h1>
+      <p>Completa tus datos para crear una cuenta</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+      <ion-card>
+        <ion-card-content>
+          <ion-item>
+            <ion-input 
+              label="Nombre Completo"
+              formControlName="name" 
+              type="text" 
+              placeholder="Ej: Juan Pérez">
+            </ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.get('name')?.touched && registerForm.get('name')?.invalid">
+            <p class="ion-padding-start">
+              <small>El nombre debe tener al menos 3 caracteres</small>
+            </p>
+          </ion-text>
+
+          <ion-item>
+            <ion-input 
+              label="RUT"
+              formControlName="rut" 
+              type="text" 
+              placeholder="12.345.678-9"
+              maxlength="12">
+            </ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.get('rut')?.touched && registerForm.get('rut')?.invalid">
+            <p class="ion-padding-start">
+              <small *ngIf="registerForm.get('rut')?.errors?.['required']">El RUT es requerido</small>
+              <small *ngIf="registerForm.get('rut')?.errors?.['invalidRutFormat']">Formato de RUT inválido (ej: 12.345.678-9)</small>
+              <small *ngIf="registerForm.get('rut')?.errors?.['invalidRutVerifier']">El RUT es inválido</small>
+              <small *ngIf="registerForm.get('rut')?.errors?.['rutAlreadyExists']">RUT ya registrado</small>
+            </p>
+          </ion-text>
+
+          <ion-item>
+            <ion-input 
+              label="Correo Electrónico"
+              formControlName="email" 
+              type="email" 
+              placeholder="correo@ejemplo.com">
+            </ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
+            <p class="ion-padding-start">
+              <small>Ingresa un correo válido</small>
+            </p>
+          </ion-text>
+
+          <ion-item>
+            <ion-input 
+              label="Contraseña"
+              formControlName="password" 
+              [type]="showPassword ? 'text' : 'password'">
+            </ion-input>
+            <ion-button fill="clear" slot="end" (click)="togglePassword()">
+              <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+            </ion-button>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+            <p class="ion-padding-start">
+              <small>La contraseña debe tener al menos 6 caracteres</small>
+            </p>
+          </ion-text>
+
+          <ion-button 
+            expand="block" 
+            type="submit" 
+            [disabled]="!registerForm.valid"
+            class="ion-margin-top">
+            Crear Cuenta
+          </ion-button>
+
+          <ion-button 
+            expand="block" 
+            fill="outline" 
+            (click)="goToLogin()"
+            class="ion-margin-top">
+            ¿Ya tienes cuenta? Iniciar Sesión
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </form>
+  </div>
+</ion-content>

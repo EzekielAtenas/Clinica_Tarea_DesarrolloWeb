@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "Clínica Citas Médicas",
+    "slug": "desarrolloweb",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "clinica",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clinica.citasmedicas"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.clinica.citasmedicas",
+      "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "cf5fbb56-57ad-4303-b4b2-7ef6c12f7923"
+      },
+      "googleIosClientId": "TU_IOS_CLIENT_ID_AQUI.apps.googleusercontent.com",
+      "googleAndroidClientId": "81124930476-43h18uuo8g0ba2pph6u3sst4i0t3p4ec.apps.googleusercontent.com",
+      "googleWebClientId": "81124930476-hh3dk5scvm9or9c059ct9pv894oasjah.apps.googleusercontent.com",
+      "firebaseApiKey": "AIzaSyAw8RwJNd-WF2NADABAKtAFK12KW6SWIdw",
+      "firebaseAuthDomain": "taller-desarrollo-web.firebaseapp.com",
+      "firebaseProjectId": "taller-desarrollo-web",
+      "firebaseStorageBucket": "taller-desarrollo-web.firebasestorage.app",
+      "firebaseMessagingSenderId": "81124930476",
+      "firebaseAppId": "1:81124930476:web:4eaaa71e970532bf920009",
+      "newsApiKey": "9d8422f1a87945baaa6b6bc6ab7a9bb9",
+      "newsApiUrl": "https://newsapi.org/v2/everything"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
